@@ -6,7 +6,7 @@
 - If on `main` or `master` with uncommitted changes, create a branch before committing
 - Branch naming: `type/short-description` (lowercase, hyphens, no spaces)
 - Derive the branch name from the changes (e.g. `feat/add-libpq`, `fix/shell-startup`)
-- Never commit on top of a branch whose PR was merged or closed — PRs can be merged outside your control; check first (`gh pr view --json state` / `glab mr view --output json` / Forgejo `tea api 'repos/{owner}/{repo}/pulls/<base>/<branch>'`; no PR/MR yet is a normal outcome for a fresh branch), recover per `/ship` preflight
+- Never commit on top of a branch whose PR was merged or closed — PRs can be merged outside your control; check first (`gh pr view --json state` / `glab mr view --output json` / Forgejo `tea api 'repos/{owner}/{repo}/pulls/<base>/<branch>'`; no PR/MR yet is a normal outcome for a fresh branch), recover per `/deliver` preflight
 
 ## Commit conventions
 
@@ -21,12 +21,12 @@
 - Never push directly to `main` or `master`
 - **Every push requires a roborev review** (`roborev review --branch --agent claude-code`). Before `git push` or merging a PR, check `roborev list`; do not proceed when no reviews exist for the branch, reviews are still running/queued, or no `claude-code` review is `done`. Findings are handled per `claude/rules/roborev-review-handling.md` — the gate is not an authorization to auto-resolve
 - Stop and report on rebase conflicts, lease rejections, or failing checks — never auto-resolve or retry blindly
-- Push mechanics, MR/PR bodies, issue linking, and the Norauto MR template live in `/ship`
+- Push mechanics, MR/PR bodies, issue linking, and the Norauto MR template live in `/deliver`
 
 ## Merging
 
 - Always squash merge, and only on explicit ask
-- Never merge — or report a PR as mergeable — until every merge gate in `/ship` §7 holds
+- Never merge — or report a PR as mergeable — until every merge gate in `/deliver` §7 holds
 
 ## Dangerous flags
 

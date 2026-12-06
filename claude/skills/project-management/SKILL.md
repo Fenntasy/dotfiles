@@ -4,7 +4,7 @@ description: |
   Tool-agnostic conventions for writing issues and PRs.
   Covers: issue structure, PR format, naming consistency, lifecycle.
   Use when: creating issues, writing PR descriptions, filing bugs, or planning work items.
-  For push workflow see `/ship`; for merge gates see `/ship` §7.
+  For push workflow see `/deliver`; for merge gates see `/deliver` §7.
 version: 1.0.0
 date: 2026-03-03
 user-invocable: true
