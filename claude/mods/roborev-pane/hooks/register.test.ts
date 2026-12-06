@@ -37,6 +37,17 @@ test('the pane stays closed at the end of the turn when another job loaded after
   expect(opened).toEqual([])
 })
 
+test('explain loads the job it names when the pane holds another', async ($, on) => {
+  stubRoborev(on, { summary: 'Adds a cache.', verdict: 'fail', findings: [{ severity: 'low', problem: 'P', fix: 'F', location: null }] })
+  await $.command.run({ command: 'roborev-pane', args: 'demo' })
+  const answer = await $.tool.call({
+    tool: 'mcp__roborev-pane__explain',
+    jobId: 7,
+    findings: [{ number: 1, problem: 'P', explanation: 'E', recommendation: 'Fix', reason: 'R' }],
+  } as never)
+  expect(JSON.stringify(answer)).toContain('Wrote 1 explanation(s) into the roborev pane for job 7.')
+})
+
 test('a clean review does not open the pane', async ($, on) => {
   const opened = stubRoborev(on, { summary: 'Adds docs.', verdict: 'pass', findings: [] })
   const result = await $.command.run({ command: 'roborev-pane', args: '' })
