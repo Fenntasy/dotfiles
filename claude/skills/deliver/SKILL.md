@@ -7,8 +7,8 @@ description: >
   rebase/push safety, template-aware MR/PR bodies, post-merge cleanup.
   Use when: the work is done and the user says "deliver", "ship", "commit and review",
   "push and MR", or "the usual routine".
-version: 1.1.0
-date: 2026-09-03
+version: 2.0.0
+date: 2026-12-06
 user-invocable: true
 argument-hint: "optional: 'no-mr' to stop after push, 'merge' to include merge + cleanup"
 ---
