@@ -164,15 +164,19 @@ export const register: Register = on => {
 
   on('tool.call', { tool: /^mcp__roborev-pane__explain$/ }, async ($, e) => {
     const input = e as unknown as ExplainInput
-    const current = await read($, review)
-    if (!current || current.jobId !== input.jobId) {
-      return { result: `The pane shows ${current ? `job ${current.jobId}` : 'no review'}, not job ${input.jobId}. Nothing was written.` }
+    // A backgrounded `roborev wait` returns before its review exists, so the pane may still hold an older job: load the one named.
+    const held = await read($, review)
+    const current = held?.jobId === input.jobId ? held : await fetchReview($, input.jobId)
+    if (!current) {
+      return { result: `Roborev job ${input.jobId} has no finished review. Nothing was written.` }
     }
     if (current.unparsed) {
       return {
         result: `The pane could not parse the findings of job ${input.jobId} and has no decision buttons. Nothing was written. Walk the findings with AskUserQuestion instead.`,
       }
     }
+    // Switch the pane only once the review can take the explanations.
+    if (current !== held) await present($, current, false)
     const inRange = input.findings.filter(({ number }) => number >= 1 && number <= current.findings.length)
     const skipped = input.findings.filter(finding => !inRange.includes(finding)).map(({ number }) => number)
     await update($, explanations, all => {
