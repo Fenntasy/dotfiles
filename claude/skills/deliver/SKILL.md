@@ -1,11 +1,11 @@
 ---
-name: ship
+name: deliver
 description: >
   End-to-end delivery ritual: verify, commit, roborev review, push, and open
   or update the MR/PR — one command instead of driving each step manually.
   Covers: verification gates, conventional commits, the roborev review loop,
   rebase/push safety, template-aware MR/PR bodies, post-merge cleanup.
-  Use when: the work is done and the user says "ship", "commit and review",
+  Use when: the work is done and the user says "deliver", "ship", "commit and review",
   "push and MR", or "the usual routine".
 version: 1.1.0
 date: 2026-09-03
